@@ -1,0 +1,229 @@
+# copyright (c) 2026 duskfall. all rights reserved.
+# this code may not be used, copied, modified, distributed,
+# or sold without explicit written permission from the author.
+
+command /giveweapon <text>:
+    permission: op
+    permission message: &cNo permission.
+    trigger:
+        if arg 1 is "dash_sword":
+            give player netherite sword named "<#32F903>&lᴅ<#2CE707>&lᴀ<#27D50B>&lꜱ<#21C30F>&lʜ <#169F18>&lꜱ<#118D1C>&lᴡ<#0B7B20>&lᴏ<#066924>&lʀ<#005728>&lᴅ" with lore "&7&oid:dash_sword"
+        else if arg 1 is "lightning_sword":
+            give player netherite sword named "<#BA8C00>&lʟ<#BF9102>&lɪ<#C49703>&lɢ<#C89C05>&lʜ<#CDA207>&lᴛ<#D2A709>&lɴ<#D7AD0A>&lɪ<#DCB20C>&lɴ<#E0B70E>&lɢ <#EAC211>&lꜱ<#EFC813>&lᴡ<#F3CD15>&lᴏ<#F8D316>&lʀ<#FDD818>&lᴅ" with lore "&7&oid:lightning_sword"
+        else if arg 1 is "grapple_bow":
+            give player bow named "<#F903F6>&lɢ<#EE03F2>&lʀ<#E402EE>&lᴀ<#D902EB>&lᴘ<#CF02E7>&lᴘ<#C402E3>&lʟ<#B901DF>&lᴇ <#A401D8>&lʙ<#9A00D4>&lᴏ<#8F00D0>&lᴡ" with lore "&7&oid:grapple_bow"
+        else if arg 1 is "wind_mace":
+            give player mace named "<#FFFFFF>&lᴡ<#EFEFEF>&lɪ<#E0E0E0>&lɴ<#D0D0D0>&lᴅ <#B1B1B1>&lᴍ<#A1A1A1>&lᴀ<#929292>&lᴄ<#828282>&lᴇ" with lore "&7&oid:wind_mace"
+        else if arg 1 is "dash_mace":
+            give player mace named "<#001FFF>&lᴅ<#0B2EFE>&lᴀ<#163DFD>&lꜱ<#204CFC>&lʜ <#366AF9>&lᴍ<#4179F8>&lᴀ<#4B88F7>&lᴄ<#5697F6>&lᴇ" with lore "&7&oid:dash_mace"
+        else if arg 1 is "warden_mace":
+            give player mace named "<#000000>&lᴡ<#030212>&lᴀ<#060424>&lʀ<#0A0636>&lᴅ<#0D0848>&lᴇ<#100A5A>&lɴ <#160E7D>&lᴍ<#1A108F>&lᴀ<#1D12A1>&lᴄ<#2014B3>&lᴇ" with lore "&7&oid:warden_mace"
+        else if arg 1 is "gravity_axe":
+            give player netherite axe named "<#000000>&lɢ<#0B0212>&lʀ<#160424>&lᴀ<#210636>&lᴠ<#2C0848>&lɪ<#370A5A>&lᴛ<#420C6B>&lʏ <#58108F>&lᴀ<#6312A1>&lx<#6E14B3>&lᴇ" with lore "&7&oid:gravity_axe"
+        else if arg 1 is "cobweb_axe":
+            give player netherite axe named "<#6E6E6E>&lᴄ<#7E7E7E>&lᴏ<#8E8E8E>&lʙ<#9E9E9E>&lᴡ<#AEAEAE>&lᴇ<#BFBFBF>&lʙ <#DFDFDF>&lᴀ<#EFEFEF>&lx<#FFFFFF>&lᴇ" with lore "&7&oid:cobweb_axe"
+        else:
+            send "&cUsage: /giveweapon <dash_sword/lightning_sword/grapple_bow/wind_mace/dash_mace/warden_mace/gravity_axe/cobweb_axe>"
+
+
+on right click:
+    player is sneaking
+    player is holding netherite sword
+    if unformatted lore of tool of player does not contain "id:dash_sword":
+        stop
+
+    if {dashsword.cd::%uuid of player%} is set:
+        stop
+
+    push player in direction of player at speed 2.3
+    play sound "minecraft:entity.player.attack.strong" with volume 1 and pitch 1 at player
+    play sound "minecraft:entity.player.attack.sweep" with volume 1 and pitch 1 at player
+
+    set {_x} to x-coordinate of player
+    set {_y} to y-coordinate of player + 0.5
+    set {_z} to z-coordinate of player
+    execute console command "particle sweep_attack %{_x}% %{_y}% %{_z}% 0.6 0.6 0.6 0.1 30"
+
+    set {_uuid} to uuid of player
+    set {dashsword.cd::%{_uuid}%} to true
+    set item cooldown of tool of player for player to 15 seconds
+    wait 15 seconds
+    delete {dashsword.cd::%{_uuid}%}
+
+
+on damage:
+    attacker is a player
+    victim is a player
+    attacker is holding netherite sword
+    if unformatted lore of tool of attacker does not contain "id:lightning_sword":
+        stop
+
+    chance of 30%:
+        strike lightning effect at victim
+        damage victim by 8
+
+
+on right click:
+    player is sneaking
+    player is holding bow
+    if unformatted lore of tool of player does not contain "id:grapple_bow":
+        stop
+
+    if {grapplebow.cd::%uuid of player%} is set:
+        stop
+
+    push player in direction of player at speed 2.3
+    play sound "minecraft:entity.player.attack.strong" with volume 1 and pitch 1 at player
+    play sound "minecraft:entity.player.attack.sweep" with volume 1 and pitch 1 at player
+
+    set {_x} to x-coordinate of player
+    set {_y} to y-coordinate of player + 0.5
+    set {_z} to z-coordinate of player
+    execute console command "particle sweep_attack %{_x}% %{_y}% %{_z}% 0.6 0.6 0.6 0.1 30"
+
+    set {_uuid} to uuid of player
+    set {grapplebow.cd::%{_uuid}%} to true
+    set item cooldown of tool of player for player to 15 seconds
+    wait 15 seconds
+    delete {grapplebow.cd::%{_uuid}%}
+
+
+on right click:
+    player is sneaking
+    player is holding mace
+    if unformatted lore of tool of player does not contain "id:wind_mace":
+        stop
+
+    if {wind.cd::%uuid of player%} is set:
+        stop
+
+    if {wind.dashes::%uuid of player%} is not set:
+        set {wind.dashes::%uuid of player%} to 3
+
+    push player in direction of player at speed 1.9
+    play sound "minecraft:entity.wind_charge.wind_burst" with volume 1 and pitch 1 at player
+
+    set {_x} to x-coordinate of player
+    set {_y} to y-coordinate of player + 0.5
+    set {_z} to z-coordinate of player
+    execute console command "particle cloud %{_x}% %{_y}% %{_z}% 0.35 0.35 0.35 0.04 25"
+
+    remove 1 from {wind.dashes::%uuid of player%}
+    send action bar "&7Dashes: &f%{wind.dashes::%uuid of player%}% &8/ &f3" to player
+
+    if {wind.dashes::%uuid of player%} <= 0:
+        set {_uuid} to uuid of player
+        set {wind.cd::%{_uuid}%} to true
+        set item cooldown of tool of player for player to 15 seconds
+        wait 15 seconds
+        set {wind.dashes::%{_uuid}%} to 3
+        delete {wind.cd::%{_uuid}%}
+
+
+on right click:
+    player is sneaking
+    player is holding mace
+    if unformatted lore of tool of player does not contain "id:dash_mace":
+        stop
+
+    if {dash.cd::%uuid of player%} is set:
+        stop
+
+    push player in direction of player at speed 2.3
+    play sound "minecraft:entity.breeze.wind_burst" with volume 1 and pitch 1 at player
+
+    set {_x} to x-coordinate of player
+    set {_y} to y-coordinate of player + 0.5
+    set {_z} to z-coordinate of player
+    execute console command "particle sweep_attack %{_x}% %{_y}% %{_z}% 0.6 0.6 0.6 0.1 30"
+    execute console command "particle crit %{_x}% %{_y}% %{_z}% 0.5 0.5 0.5 0.05 40"
+
+    set {_uuid} to uuid of player
+    set {dash.cd::%{_uuid}%} to true
+    set item cooldown of tool of player for player to 6 seconds
+    wait 6 seconds
+    delete {dash.cd::%{_uuid}%}
+
+
+on right click:
+    player is sneaking
+    player is holding mace
+    if unformatted lore of tool of player does not contain "id:warden_mace":
+        stop
+
+    if {warden.cd::%uuid of player%} is set:
+        stop
+
+    set {_yaw} to yaw of player
+    set {_pitch} to pitch of player
+    set {_direction} to vector from yaw {_yaw} and pitch {_pitch}
+    set {_fx} to x of {_direction}
+    set {_fy} to y of {_direction}
+    set {_fz} to z of {_direction}
+    set {_ox} to x-coordinate of player
+    set {_oy} to y-coordinate of player + 1.5
+    set {_oz} to z-coordinate of player
+    play sound "entity.warden.sonic_boom" with volume 3 and pitch 1 at player
+
+    loop 4 times:
+        set {_dist} to loop-number * 2
+        set {_bx} to {_ox} + {_fx} * {_dist}
+        set {_by} to {_oy} + {_fy} * {_dist}
+        set {_bz} to {_oz} + {_fz} * {_dist}
+        execute console command "particle sonic_boom %{_bx}% %{_by}% %{_bz}% 0 0 0 1 1"
+        loop all players:
+            if loop-player is not player:
+                if {_hit::%uuid of loop-player%} is not set:
+                    set {_dx} to x-coordinate of loop-player - {_bx}
+                    set {_dy} to y-coordinate of loop-player + 1 - {_by}
+                    set {_dz} to z-coordinate of loop-player - {_bz}
+                    if {_dx} * {_dx} + {_dy} * {_dy} + {_dz} * {_dz} < 2.25:
+                        damage loop-player by 10
+                        set {_hit::%uuid of loop-player%} to true
+
+    set {_uuid} to uuid of player
+    set {warden.cd::%{_uuid}%} to true
+    set item cooldown of tool of player for player to 8 seconds
+    wait 8 seconds
+    delete {warden.cd::%{_uuid}%}
+
+
+on right click:
+    player is sneaking
+    player is holding netherite axe
+    if unformatted lore of tool of player does not contain "id:gravity_axe":
+        stop
+
+    if {gravity.cd::%uuid of player%} is set:
+        stop
+
+    set {_uuid} to uuid of player
+    set {gravity.cd::%{_uuid}%} to true
+    set item cooldown of tool of player for player to 10 seconds
+
+    set {_x} to x-coordinate of player
+    set {_y} to y-coordinate of player + 0.2
+    set {_z} to z-coordinate of player
+    play sound "minecraft:entity.ender_dragon.growl" with volume 2 and pitch 1 at player
+
+    loop 72 times:
+        set {_angle} to loop-number * 5
+        set {_px} to {_x} + cos({_angle}) * 4
+        set {_pz} to {_z} + sin({_angle}) * 4
+        execute console command "particle minecraft:dust{color:[0,0,0],scale:1.25} %{_px}% %{_y}% %{_pz}% 0.08 0.03 0.08 0 2 force"
+        execute console command "particle minecraft:dust{color:[0.35,0,0.75],scale:1.25} %{_px}% %{_y}% %{_pz}% 0.08 0.03 0.08 0 2 force"
+
+    execute console command "effect give @a[x=%{_x}%,y=%{_y}%,z=%{_z}%,distance=..4,name=!%player%] minecraft:levitation 5 0 true"
+
+    wait 10 seconds
+    delete {gravity.cd::%{_uuid}%}
+
+
+on damage:
+    attacker is a player
+    attacker is holding netherite axe
+    if unformatted lore of tool of attacker does not contain "id:cobweb_axe":
+        stop
+
+    chance of 30%:
+        set block at location of victim to cobweb
