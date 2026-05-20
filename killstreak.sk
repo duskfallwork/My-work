@@ -1,0 +1,85 @@
+# copyright (c) 2026 duskfall. all rights reserved.
+# this code may not be used, copied, modified, distributed,
+# or sold without explicit written permission from the author.
+
+on death of player:
+    set {_ks} to {killstreak::%victim%}
+    if {_ks} is set:
+        if {_ks} >= 5:
+            if helmet of victim is netherite helmet:
+                clear helmet of victim
+            if boots of victim is netherite boots:
+                clear boots of victim
+            if leggings of victim is netherite leggings:
+                clear leggings of victim
+            if chestplate of victim is netherite chestplate:
+                clear chestplate of victim
+    set {killstreak::%victim%} to 0
+    delete {ks.notified::%victim%}
+
+on death:
+    attacker is a player
+    victim is a player
+
+    add 1 to {killstreak::%attacker%}
+    set {_ks} to {killstreak::%attacker%}
+
+    send action bar "&c%{_ks}% &7Kill Streak" to attacker
+
+    if {_ks} is 5:
+        if helmet of attacker is diamond helmet:
+            set {_ench::*} to enchantments of helmet of attacker
+            set helmet of attacker to netherite helmet
+            loop {_ench::*}:
+                enchant helmet of attacker with loop-value
+            enchant helmet of attacker with curse of vanishing 1
+        play sound "entity.player.levelup" at attacker
+        send title "&c5 Kill Streak" with subtitle "&7Helmet upgraded to &fNetherite" to attacker for 2 seconds
+
+    if {_ks} is 10:
+        if boots of attacker is diamond boots:
+            set {_ench::*} to enchantments of boots of attacker
+            set boots of attacker to netherite boots
+            loop {_ench::*}:
+                enchant boots of attacker with loop-value
+            enchant boots of attacker with curse of vanishing 1
+        play sound "entity.player.levelup" at attacker
+        send title "&c10 Kill Streak" with subtitle "&7Boots upgraded to &fNetherite" to attacker for 2 seconds
+
+    if {_ks} is 15:
+        if leggings of attacker is diamond leggings:
+            set {_ench::*} to enchantments of leggings of attacker
+            set leggings of attacker to netherite leggings
+            loop {_ench::*}:
+                enchant leggings of attacker with loop-value
+            enchant leggings of attacker with curse of vanishing 1
+        play sound "entity.player.levelup" at attacker
+        send title "&c15 Kill Streak" with subtitle "&7Leggings upgraded to &fNetherite" to attacker for 2 seconds
+
+    if {_ks} is 20:
+        if chestplate of attacker is diamond chestplate:
+            set {_ench::*} to enchantments of chestplate of attacker
+            set chestplate of attacker to netherite chestplate
+            loop {_ench::*}:
+                enchant chestplate of attacker with loop-value
+            enchant chestplate of attacker with curse of vanishing 1
+        play sound "entity.player.levelup" at attacker
+        send title "&c20 Kill Streak" with subtitle "&7Chestplate upgraded to &fNetherite" to attacker for 2 seconds
+
+command /killstreak [<player>]:
+    permission: op
+    trigger:
+        if arg 1 is set:
+            set {_p} to arg 1
+        else:
+            set {_p} to player
+        if {killstreak::%{_p}%} is not set:
+            send "&8[&cKillstreak&8] &f%{_p}% &7has no active killstreak."
+        else:
+            send "&8[&cKillstreak&8] &f%{_p}% &7is on a &c%{killstreak::%{_p}%}% kill streak."
+
+command /resetks <player>:
+    permission: op
+    trigger:
+        set {killstreak::%arg 1%} to 0
+        send "&8[&cKillstreak&8] &7Reset killstreak for &f%arg 1%&7."
